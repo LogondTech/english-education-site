@@ -20,20 +20,20 @@ const artLetter = (course) => course.level === "Speaking" ? "S" : course.level =
 const exampleCount = (course) => course.curriculum.reduce((total, item) => total + item.examples.length, 0);
 const lessonId = (course, index) => `${course.id}-ders-${index + 1}`;
 
-const getExercise = (course, lessonIndex) => {
+const getExercise = (course, lessonIndex, exampleIndex = 0) => {
   const lesson = course.curriculum[lessonIndex];
-  const correct = lesson.examples[0];
+  const correct = lesson.examples[exampleIndex];
   const pool = course.curriculum.flatMap((item) => item.examples);
   const distractors = [];
 
   for (let offset = 1; distractors.length < 2 && offset < pool.length; offset += 1) {
-    const candidate = pool[(lessonIndex * lesson.examples.length + offset) % pool.length];
+    const candidate = pool[(lessonIndex * lesson.examples.length + exampleIndex + offset) % pool.length];
     if (candidate.en !== correct.en && !distractors.some((item) => item.en === candidate.en)) {
       distractors.push(candidate);
     }
   }
 
-  const correctIndex = lessonIndex % 3;
+  const correctIndex = (lessonIndex + exampleIndex) % 3;
   const options = [];
   let distractorIndex = 0;
   for (let index = 0; index < 3; index += 1) {
@@ -142,11 +142,12 @@ const courseSection = (course) => {
             </ul>
             <div data-course-progress="${escapeHTML(course.id)}" data-progress-total="${course.curriculum.length}">
               <div class="progress"><span data-course-progress-bar style="width: 0%"></span></div>
-              <p class="muted" data-course-progress-text>0 / ${course.curriculum.length} ders tamamlandı</p>
+              <p class="muted" data-course-progress-text aria-live="polite">0 / ${course.curriculum.length} ders tamamlandı</p>
             </div>
             <div class="stack">
               <a class="btn btn-primary btn-block" href="lesson.html#${encodeURIComponent(lessonId(course, 0))}">İlk derse başla</a>
               <a class="btn btn-secondary btn-block" href="courses.html">Tüm kurslar</a>
+              <button class="btn btn-secondary btn-block" type="button" data-reset-course-progress="${escapeHTML(course.id)}">İlerlemeyi sıfırla</button>
             </div>
           </aside>
         </div>
@@ -165,7 +166,7 @@ const courseSection = (course) => {
 
 const lessonSection = (course, lesson, index) => {
   const id = lessonId(course, index);
-  const exercise = getExercise(course, index);
+  const exercises = [getExercise(course, index, 0), getExercise(course, index, 1)];
   const isLast = index === course.curriculum.length - 1;
   const nextHref = isLast ? `course.html#${course.id}` : `#${lessonId(course, index + 1)}`;
   const previousLink = index > 0 ? `              <a class="btn btn-secondary btn-sm" href="#${encodeURIComponent(lessonId(course, index - 1))}">Önceki ders</a>\n` : "";
@@ -178,11 +179,25 @@ const lessonSection = (course, lesson, index) => {
                 <p lang="en">${escapeHTML(item.en)}</p>
                 <p lang="tr">${escapeHTML(item.tr)}</p>
               </div>`).join("");
-  const options = exercise.options.map((option, optionIndex) => `
-              <label class="option" data-option="${optionIndex}" for="${id}-option-${optionIndex}">
-                <input id="${id}-option-${optionIndex}" type="radio" name="exercise-${id}" value="${optionIndex}">
+  const exerciseContent = exercises.map((exercise, exerciseIndex) => {
+    const options = exercise.options.map((option, optionIndex) => `
+              <label class="option" data-option="${optionIndex}" for="${id}-exercise-${exerciseIndex + 1}-option-${optionIndex}">
+                <input id="${id}-exercise-${exerciseIndex + 1}-option-${optionIndex}" type="radio" name="exercise-${id}-${exerciseIndex + 1}" value="${optionIndex}">
                 <span>${escapeHTML(option.en)}</span>
               </label>`).join("");
+    return `
+            <article class="content-card" id="${escapeHTML(id)}-exercise-${exerciseIndex + 1}">
+              <h2>Alıştırma ${exerciseIndex + 1}</h2>
+              <form data-lesson-exercise data-correct="${exercise.correctIndex}">
+                <p>${escapeHTML(exercise.prompt)}</p>
+                <fieldset class="options">${options}</fieldset>
+                <div class="quiz-actions">
+                  <button class="btn btn-primary" type="submit">Cevabı kontrol et</button>
+                </div>
+                <div class="feedback" data-exercise-feedback role="status" hidden></div>
+              </form>
+            </article>`;
+  }).join("");
 
   return `
     <div class="lesson-detail" data-lesson-section id="${escapeHTML(id)}">
@@ -195,10 +210,10 @@ const lessonSection = (course, lesson, index) => {
             <span class="eyebrow">${escapeHTML(course.title)} · DERS ${index + 1}</span>
             <h1>${escapeHTML(lesson.title)}</h1>
             <p>${escapeHTML(lesson.summary)}</p>
-            <div class="meta"><span>${escapeHTML(lesson.duration)}</span><span>${lesson.examples.length} örnek cümle</span><span>1 alıştırma</span></div>
+            <div class="meta"><span>${escapeHTML(lesson.duration)}</span><span>${lesson.examples.length} örnek cümle</span><span>2 alıştırma</span></div>
             <div class="hero-actions">
 ${previousLink}              <a class="btn btn-secondary btn-sm" href="course.html#${escapeHTML(course.id)}">Kurs sayfası</a>
-              <a class="btn btn-secondary btn-sm" href="#${escapeHTML(id)}-exercise">Alıştırmaya git</a>
+              <a class="btn btn-secondary btn-sm" href="#${escapeHTML(id)}-exercise-1">Alıştırmaya git</a>
             </div>
           </header>
         </div>
@@ -209,23 +224,14 @@ ${previousLink}              <a class="btn btn-secondary btn-sm" href="course.ht
             <article class="content-card">
               <h2>Ders notu</h2>
               <p>${escapeHTML(lesson.summary)}</p>
-              <p class="muted">Örnek cümleleri oku ve dinle, Türkçe anlamlarını karşılaştır; ardından alıştırmayı çöz.</p>
+              <p class="muted"><strong>İpucu:</strong> ${escapeHTML(course.tip)}</p>
+              <p class="muted">Örnek cümleleri oku ve dinle, Türkçe anlamlarını karşılaştır; ardından iki alıştırmayı çöz.</p>
             </article>
             <article class="content-card">
               <h2>Örnek cümleler</h2>
               <div class="example-list">${examples}</div>
             </article>
-            <article class="content-card" id="${escapeHTML(id)}-exercise">
-              <h2>Alıştırma</h2>
-              <form data-lesson-exercise data-correct="${exercise.correctIndex}">
-                <p>${escapeHTML(exercise.prompt)}</p>
-                <fieldset class="options">${options}</fieldset>
-                <div class="quiz-actions">
-                  <button class="btn btn-primary" type="submit">Cevabı kontrol et</button>
-                </div>
-                <div class="feedback" data-exercise-feedback role="status" hidden></div>
-              </form>
-            </article>
+${exerciseContent}
           </div>
           <aside class="sidebar-card" aria-label="Ders özeti">
             <span class="tag">${escapeHTML(course.title)} · ${index + 1} / ${course.curriculum.length}</span>
@@ -233,11 +239,11 @@ ${previousLink}              <a class="btn btn-secondary btn-sm" href="course.ht
             <ul class="info-list">
               <li><span>Kurs</span><strong>${escapeHTML(course.title)}</strong></li>
               <li><span>Örnek</span><strong>${lesson.examples.length} cümle</strong></li>
-              <li><span>Alıştırma</span><strong>1 soru</strong></li>
+              <li><span>Alıştırma</span><strong>2 soru</strong></li>
             </ul>
             <div data-lesson-progress data-course-id="${escapeHTML(course.id)}" data-progress-total="${course.curriculum.length}">
               <div class="progress"><span data-lesson-progress-bar style="width: 0%"></span></div>
-              <p class="muted" data-lesson-progress-text>0 / ${course.curriculum.length} ders tamamlandı</p>
+              <p class="muted" data-lesson-progress-text aria-live="polite">0 / ${course.curriculum.length} ders tamamlandı</p>
             </div>
             <div class="stack">
               <a class="btn btn-primary btn-block" data-complete-lesson data-lesson-id="${escapeHTML(id)}" href="${nextHref}">${isLast ? "Kursu tamamla" : "Dersi tamamla ve devam et"}</a>

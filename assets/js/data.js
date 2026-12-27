@@ -11,6 +11,7 @@ window.LINGUA_DATA = {
       description: "Kendini tanıt, sayıları kullan ve en temel zaman yapılarıyla günlük cümleler kur.",
       duration: "6 hafta",
       color: "violet",
+      tip: "Cümle kurarken önce “kim, ne yapıyor, ne zaman” sorularını düşün.",
       skills: ["Temel kelime haznesi", "Present Simple", "Kişisel tanıtım"],
       outcomes: [
         "Kendini ve aileni kısaca tanıtabilmek",
@@ -88,6 +89,7 @@ window.LINGUA_DATA = {
       description: "Alışveriş, yol tarifi ve restoran gibi günlük durumlarda kendine güvenle iletişim kur.",
       duration: "6 hafta",
       color: "teal",
+      tip: "Günlük durumlarda “could” ve “would like” ile daha nazik cümleler kur.",
       skills: ["Günlük diyaloglar", "Yol tarifi", "Present Perfect"],
       outcomes: [
         "Mağaza ve restoranda nazikçe iletişim kurabilmek",
@@ -165,6 +167,7 @@ window.LINGUA_DATA = {
       description: "Fikirlerini bağlaçlarla destekle, hikâye anlat ve günlük sohbetleri akıcı sürdür.",
       duration: "8 hafta",
       color: "orange",
+      tip: "Fikrini önce tek cümleyle söyle, sonra because veya since ile gerekçe ekle.",
       skills: ["Fikir belirtme", "Hikâye anlatımı", "Bağlaçlar"],
       outcomes: [
         "Fikirlerini gerekçeleriyle ifade edebilmek",
@@ -242,6 +245,7 @@ window.LINGUA_DATA = {
       description: "Akademik yazma, sunum ve resmi iletişimde karmaşık fikirleri net ifade et.",
       duration: "10 hafta",
       color: "blue",
+      tip: "Karmaşık fikirlerde although ve however gibi bağlaçlarla denge kur.",
       skills: ["Akademik yazma", "Sunum", "Resmi iletişim"],
       outcomes: [
         "Karmaşık konularda dengeli paragraflar yazabilmek",
@@ -319,6 +323,7 @@ window.LINGUA_DATA = {
       description: "Kalıpları ezberlemek yerine gerçek sohbet senaryolarıyla pratik yap.",
       duration: "5 hafta",
       color: "pink",
+      tip: "Mükemmel dil bilgisi yerine anlaşılır ve akıcı cümleleri tercih et.",
       skills: ["Serbest konuşma", "Rol yapma", "Deyimler"],
       outcomes: [
         "Günlük konular hakkında kesintisiz konuşabilmek",
@@ -396,6 +401,7 @@ window.LINGUA_DATA = {
       description: "Zamanlar, artikeller ve şart cümlelerini örneklerle pekiştir; hatalarını azalt.",
       duration: "7 hafta",
       color: "green",
+      tip: "Zamanı seçerken cümledeki zaman ifadesine bak: yesterday, since, every day.",
       skills: ["Zamanlar", "Artikeller", "Şart cümleleri"],
       outcomes: [
         "Temel zamanları doğru bağlamda seçebilmek",

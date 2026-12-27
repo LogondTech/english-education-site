@@ -7,9 +7,9 @@ LinguaLeap, Türkçe arayüzlü ve İngilizce öğrenme içerikli statik bir eğ
 - Responsive ana sayfa, kurs kataloğu, kurs sayfaları, gerçek ders ekranları, seviye testi, hakkında, iletişim ve 404 sayfaları
 - A1, A2, B1, B2, Speaking ve Grammar kategorilerinde 6 kurs
 - 72 ders ve 216 İngilizce–Türkçe örnek cümle
-- Her derste ders notu, 3 örnek cümle, dinleme butonu ve çoktan seçmeli alıştırma
+- Her derste ders notu, kurs ipucu, 3 örnek cümle, dinleme butonu ve iki çoktan seçmeli alıştırma
 - “Derse başla”, “Dersi tamamla ve devam et”, önceki ders ve kursa dönüş navigasyonu
-- localStorage ile kurs bazlı ilerleme takibi
+- localStorage ile kurs bazlı ilerleme takibi ve ilerlemeyi sıfırlama
 - Tarayıcı speechSynthesis desteği varsa örnek cümleleri dinleme; desteklenmiyorsa butonların gizlenmesi
 - Kurs kartlarının ve ders içerlarının statik HTML’de bulunması; JavaScript kapalıyken de içerik görüntülenebilmesi
 - Kurs katalogunda arama ve seviye filtreleri

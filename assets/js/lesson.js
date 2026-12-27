@@ -25,10 +25,11 @@
     document.querySelectorAll("[data-lesson-progress]").forEach((container) => {
       const total = Number(container.dataset.progressTotal);
       const completed = completedForCourse(container.dataset.courseId);
+      const isComplete = total > 0 && completed >= total;
       const bar = container.querySelector("[data-lesson-progress-bar]");
       const text = container.querySelector("[data-lesson-progress-text]");
       if (bar) bar.style.width = `${total ? (completed / total) * 100 : 0}%`;
-      if (text) text.textContent = `${completed} / ${total} ders tamamlandı`;
+      if (text) text.textContent = isComplete ? `Kurs tamamlandı: ${completed} / ${total} ders` : `${completed} / ${total} ders tamamlandı`;
     });
   };
   const showFromHash = () => {
