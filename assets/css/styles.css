@@ -1472,6 +1472,94 @@ details.faq p {
   letter-spacing: -0.08em;
 }
 
+.container {
+  width: min(1120px, calc(100% - 32px));
+}
+
+.section {
+  padding: 56px 0;
+}
+
+.section-sm {
+  padding: 36px 0;
+}
+
+.hero {
+  padding: 48px 0 40px;
+}
+
+.hero-grid {
+  gap: 40px;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 4.5vw, 4rem);
+}
+
+.section-header {
+  margin-bottom: 24px;
+}
+
+.grid-3,
+.course-grid,
+.steps-grid {
+  gap: 16px;
+}
+
+.feature-card,
+.value-card,
+.testimonial,
+.content-card,
+.sidebar-card,
+.form-card,
+.contact-card {
+  padding: 20px;
+}
+
+.course-art {
+  min-height: 120px;
+}
+
+.course-body {
+  padding: 18px;
+  gap: 10px;
+}
+
+.step,
+.stat {
+  padding: 18px;
+}
+
+.site-footer {
+  margin-top: 56px;
+  padding-top: 40px;
+}
+
+.page-hero {
+  padding: 40px 0 28px;
+}
+
+.content-card h2 {
+  font-size: 1.45rem;
+}
+
+.curriculum summary {
+  padding: 12px 14px;
+}
+
+.lesson-content {
+  padding: 0 14px 14px;
+}
+
+.quiz-card,
+.result-card {
+  padding: 24px;
+}
+
+.cta-banner {
+  padding: 32px;
+}
+
 @media (max-width: 1024px) {
   .hero-grid {
     gap: 32px;
