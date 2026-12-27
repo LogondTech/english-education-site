@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinguaLeap kursları, seviye testi veya siteyle ilgili sorular için iletişime geç.">
+  <meta name="theme-color" content="#6558e8">
+  <title>İletişim | LinguaLeap</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="LinguaLeap ana sayfa">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H15l-7 5v-5H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="currentColor"/><path d="M8 11h16M8 16h10" stroke="#6558E8" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span>Lingua<span class="logo-accent">Leap</span></span>
+      </a>
+      <nav class="site-nav" id="site-navigation" data-site-nav data-open="false" aria-label="Ana menü">
+        <ul class="nav-links">
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="courses.html">Kurslar</a></li>
+          <li><a href="quiz.html">Seviye testi</a></li>
+          <li><a href="about.html">Hakkımızda</a></li>
+          <li><a href="contact.html" aria-current="page">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Koyu temaya geç" title="Koyu temaya geç">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="quiz.html">Seviye testi</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation" aria-label="Menüyü aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">İLETİŞİM</span>
+        <h1>Sorunu birlikte çözelim</h1>
+        <p>Kurs içeriği, seviye testi veya siteyle ilgili bir sorunuz varsa mesajınızı hazırlayabilirsin.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container contact-layout">
+        <aside class="contact-card">
+          <h2>Doğrudan yaz</h2>
+          <p class="muted">Formu kullanmak istemezsen aşağıdaki e-posta adresinden bize ulaşabilirsin.</p>
+          <div class="contact-methods">
+            <div class="contact-method">
+              <strong>E-posta</strong>
+              <a href="mailto:merhaba@lingualeap.app">merhaba@lingualeap.app</a>
+            </div>
+            <div class="contact-method">
+              <strong>Destek konuları</strong>
+              <span>Kurs önerisi · İçerik geri bildirimi · Teknik sorun</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="form-card">
+          <h2>Mesajını hazırla</h2>
+          <p class="form-note">Gönder butonuna bastığında bilgiler e-posta uygulamanızda hazırlanır; site sunucusunda mesaj saklanmaz.</p>
+          <form data-contact-form>
+            <div class="form-group">
+              <label for="contact-name">Ad soyad</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Adın ve soyadın">
+            </div>
+            <div class="form-group">
+              <label for="contact-email">E-posta</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required placeholder="ornek@eposta.com">
+            </div>
+            <div class="form-group">
+              <label for="contact-topic">Konu</label>
+              <select id="contact-topic" name="topic" required>
+                <option value="Genel soru">Genel soru</option>
+                <option value="Kurs önerisi">Kurs önerisi</option>
+                <option value="İçerik geri bildirimi">İçerik geri bildirimi</option>
+                <option value="Teknik sorun">Teknik sorun</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Mesaj</label>
+              <textarea id="contact-message" name="message" required minlength="10" placeholder="Mesajını yaz..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="checkbox" for="contact-privacy">
+                <input id="contact-privacy" name="privacy" type="checkbox" required>
+                <span>Mesajımın e-posta uygulamasında hazırlanmasını kabul ediyorum.</span>
+              </label>
+            </div>
+            <button class="btn btn-primary" type="submit">E-posta uygulamasını aç <span aria-hidden="true">→</span></button>
+            <div class="form-status" data-contact-status role="status" hidden></div>
+            <p class="form-note" data-contact-fallback-wrap hidden><a class="text-link" data-contact-fallback href="mailto:merhaba@lingualeap.app">E-posta bağlantısını aç</a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="LinguaLeap ana sayfa">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H15l-7 5v-5H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="currentColor"/><path d="M8 11h16M8 16h10" stroke="#6558E8" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span>Lingua<span class="logo-accent">Leap</span></span>
+          </a>
+          <p>Seviyene uygun dersler, örnek cümleler ve interaktif testlerle İngilizceyi adım adım öğren.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Öğren</h3>
+          <a href="courses.html">Kurslar</a>
+          <a href="quiz.html">Seviye testi</a>
+          <a href="about.html">Hakkımızda</a>
+        </div>
+        <div class="footer-column">
+          <h3>Destek</h3>
+          <a href="contact.html">İletişim</a>
+          <a href="index.html#faq">Sık sorulan sorular</a>
+          <a href="mailto:merhaba@lingualeap.app">E-posta</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> LinguaLeap. Tüm hakları saklıdır.</span>
+        <span>HTML, CSS ve JavaScript ile geliştirildi.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

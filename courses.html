@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A1, A2, B1, B2, speaking ve grammar kurslarını ara, filtrele ve seviyene uygun İngilizce kursunu seç.">
+  <meta name="theme-color" content="#6558e8">
+  <title>Kurslar | LinguaLeap</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/courses.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="LinguaLeap ana sayfa">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H15l-7 5v-5H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="currentColor"/><path d="M8 11h16M8 16h10" stroke="#6558E8" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span>Lingua<span class="logo-accent">Leap</span></span>
+      </a>
+      <nav class="site-nav" id="site-navigation" data-site-nav data-open="false" aria-label="Ana menü">
+        <ul class="nav-links">
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="courses.html" aria-current="page">Kurslar</a></li>
+          <li><a href="quiz.html">Seviye testi</a></li>
+          <li><a href="about.html">Hakkımızda</a></li>
+          <li><a href="contact.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Koyu temaya geç" title="Koyu temaya geç">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="quiz.html">Seviye testi</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation" aria-label="Menüyü aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">KURS KATALOGU</span>
+        <h1>Sana uygun kursu bul</h1>
+        <p>Temelden ileri seviyeye kadar altı farklı içerik. Arama ve filtrelerle kendine en uygun kursu hızlıca seç.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="search-field">
+            <label class="sr-only" for="course-search">Kurslarda ara</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="course-search" type="search" placeholder="Kurs, seviye veya konu ara..." data-course-search>
+          </div>
+          <div class="filter-group" aria-label="Seviye filtreleri">
+            <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">Tümü</button>
+            <button class="filter-button" type="button" data-filter="A1" aria-pressed="false">A1</button>
+            <button class="filter-button" type="button" data-filter="A2" aria-pressed="false">A2</button>
+            <button class="filter-button" type="button" data-filter="B1" aria-pressed="false">B1</button>
+            <button class="filter-button" type="button" data-filter="B2" aria-pressed="false">B2</button>
+            <button class="filter-button" type="button" data-filter="Speaking" aria-pressed="false">Speaking</button>
+            <button class="filter-button" type="button" data-filter="Grammar" aria-pressed="false">Grammar</button>
+          </div>
+        </div>
+        <p class="results-count" data-course-count aria-live="polite">6 kurs listeleniyor</p>
+        <div class="course-grid" data-course-grid></div>
+        <div class="empty-state" data-course-empty hidden>
+          <h2>Sonuç bulunamadı</h2>
+          <p class="muted">Arama terimini değiştirmeyi veya filtreleri sıfırlamayı deneyebilirsin.</p>
+          <button class="btn btn-primary" type="button" data-reset-filters>Filtreleri sıfırla</button>
+        </div>
+        <noscript>
+          <div class="empty-state">
+            <h2>JavaScript gerekli</h2>
+            <p class="muted">Kurs kataloğunu görüntülemek için tarayıcında JavaScript'i etkinleştirmelisin.</p>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Hangi seviyedesin?</h2>
+            <p>On soruluk kısa testle sana uygun kursu önerelim.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-secondary" href="quiz.html">Seviye testini çöz</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="LinguaLeap ana sayfa">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H15l-7 5v-5H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="currentColor"/><path d="M8 11h16M8 16h10" stroke="#6558E8" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span>Lingua<span class="logo-accent">Leap</span></span>
+          </a>
+          <p>Seviyene uygun dersler, örnek cümleler ve interaktif testlerle İngilizceyi adım adım öğren.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Öğren</h3>
+          <a href="courses.html">Kurslar</a>
+          <a href="quiz.html">Seviye testi</a>
+          <a href="about.html">Hakkımızda</a>
+        </div>
+        <div class="footer-column">
+          <h3>Destek</h3>
+          <a href="contact.html">İletişim</a>
+          <a href="index.html#faq">Sık sorulan sorular</a>
+          <a href="mailto:merhaba@lingualeap.app">E-posta</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> LinguaLeap. Tüm hakları saklıdır.</span>
+        <span>HTML, CSS ve JavaScript ile geliştirildi.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

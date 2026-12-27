@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinguaLeap İngilizce kursunun ders içeriklerini, öğrenme çıktılarını ve örnek cümlelerini incele.">
+  <meta name="theme-color" content="#6558e8">
+  <title>Kurs detayı | LinguaLeap</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/course.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="LinguaLeap ana sayfa">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H15l-7 5v-5H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="currentColor"/><path d="M8 11h16M8 16h10" stroke="#6558E8" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span>Lingua<span class="logo-accent">Leap</span></span>
+      </a>
+      <nav class="site-nav" id="site-navigation" data-site-nav data-open="false" aria-label="Ana menü">
+        <ul class="nav-links">
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="courses.html" aria-current="page">Kurslar</a></li>
+          <li><a href="quiz.html">Seviye testi</a></li>
+          <li><a href="about.html">Hakkımızda</a></li>
+          <li><a href="contact.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Koyu temaya geç" title="Koyu temaya geç">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="quiz.html">Seviye testi</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation" aria-label="Menüyü aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container section-sm" data-course-not-found hidden>
+      <div class="empty-state">
+        <div class="error-code">404</div>
+        <h1>Kurs bulunamadı</h1>
+        <p class="muted">Aradığın kurs mevcut değil veya bağlantı eski olabilir. Kurs kataloğundan yeniden seçebilirsin.</p>
+        <a class="btn btn-primary" href="courses.html">Kurslara dön</a>
+      </div>
+    </div>
+
+    <div data-course-page hidden>
+      <section class="course-detail-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Sayfa yolu">
+            <a href="index.html">Ana sayfa</a><span aria-hidden="true">/</span><a href="courses.html">Kurslar</a><span aria-hidden="true">/</span><span data-course-breadcrumb></span>
+          </nav>
+          <header class="course-detail-header">
+            <span class="eyebrow" data-course-level></span>
+            <h1 data-course-title></h1>
+            <p data-course-description></p>
+            <div class="tags" data-course-skills></div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="quiz.html" data-course-start>Quiz ile başla <span aria-hidden="true">→</span></a>
+              <a class="btn btn-secondary" href="#curriculum">Dersleri gör</a>
+            </div>
+          </header>
+        </div>
+      </section>
+
+      <section class="section-sm">
+        <div class="container course-layout">
+          <div class="course-main">
+            <article class="content-card">
+              <h2>Bu kursta neler öğreneceksin?</h2>
+              <ul class="outcome-list" data-course-outcomes></ul>
+            </article>
+            <article class="content-card" id="curriculum">
+              <h2>Ders içerikleri</h2>
+              <p class="muted">Derse dokunarak açıklama ve örnek cümleyi aç.</p>
+              <div class="curriculum" data-course-curriculum></div>
+            </article>
+          </div>
+          <aside class="sidebar-card" aria-label="Kurs özeti">
+            <span class="tag">KURS ÖZETİ</span>
+            <p class="price">Ücretsiz</p>
+            <p class="muted">Kayıt olmadan tüm ders içeriklerini inceleyebilirsin.</p>
+            <ul class="info-list">
+              <li><span>Seviye</span><strong data-course-detail-level></strong></li>
+              <li><span>Ders</span><strong data-course-detail-lessons></strong></li>
+              <li><span>Süre</span><strong data-course-detail-duration></strong></li>
+              <li><span>Kategori</span><strong data-course-detail-category></strong></li>
+            </ul>
+            <div class="stack">
+              <a class="btn btn-primary btn-block" href="quiz.html" data-course-start>Quiz ile başla</a>
+              <a class="btn btn-secondary btn-block" href="courses.html">Diğer kurslar</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-sm">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">BENZER İÇERİKLER</span>
+            <h2>Diğer kurslar</h2>
+          </div>
+          <div class="grid-3" data-related-courses></div>
+        </div>
+      </section>
+    </div>
+
+    <noscript>
+      <div class="container section-sm">
+        <div class="empty-state">
+          <h2>JavaScript gerekli</h2>
+          <p class="muted">Kurs detaylarını görüntülemek için tarayıcında JavaScript'i etkinleştirmelisin.</p>
+          <a class="btn btn-primary" href="courses.html">Kurs kataloğuna dön</a>
+        </div>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="LinguaLeap ana sayfa">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H15l-7 5v-5H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="currentColor"/><path d="M8 11h16M8 16h10" stroke="#6558E8" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span>Lingua<span class="logo-accent">Leap</span></span>
+          </a>
+          <p>Seviyene uygun dersler, örnek cümleler ve interaktif testlerle İngilizceyi adım adım öğren.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Öğren</h3>
+          <a href="courses.html">Kurslar</a>
+          <a href="quiz.html">Seviye testi</a>
+          <a href="about.html">Hakkımızda</a>
+        </div>
+        <div class="footer-column">
+          <h3>Destek</h3>
+          <a href="contact.html">İletişim</a>
+          <a href="index.html#faq">Sık sorulan sorular</a>
+          <a href="mailto:merhaba@lingualeap.app">E-posta</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> LinguaLeap. Tüm hakları saklıdır.</span>
+        <span>HTML, CSS ve JavaScript ile geliştirildi.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
