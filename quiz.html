@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="On soruluk ücretsiz İngilizce seviye testi çöz, doğru cevaplarını ve açıklamalarını anında gör.">
+  <meta name="theme-color" content="#6558e8">
+  <title>İngilizce seviye testi | LinguaLeap</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/quiz.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="LinguaLeap ana sayfa">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H15l-7 5v-5H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="currentColor"/><path d="M8 11h16M8 16h10" stroke="#6558E8" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span>Lingua<span class="logo-accent">Leap</span></span>
+      </a>
+      <nav class="site-nav" id="site-navigation" data-site-nav data-open="false" aria-label="Ana menü">
+        <ul class="nav-links">
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="courses.html">Kurslar</a></li>
+          <li><a href="quiz.html" aria-current="page">Seviye testi</a></li>
+          <li><a href="about.html">Hakkımızda</a></li>
+          <li><a href="contact.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Koyu temaya geç" title="Koyu temaya geç">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="quiz.html">Seviye testi</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation" aria-label="Menüyü aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">ÜCRETSİZ SEVİYE TESTİ</span>
+        <h1>İngilizcede neredesin?</h1>
+        <p>On soruda dil bilgisi ve cümle kurma becerilerini kontrol et; sonuçlarına göre sana uygun kursu önerelim.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container quiz-shell">
+        <div class="quiz-card quiz-intro" data-quiz-intro>
+          <span class="eyebrow">10 SORU</span>
+          <h2>Güçlü yönlerini keşfet</h2>
+          <p class="muted">Her sorudan sonra doğru cevabın açıklaması gösterilir. Testi istediğin zaman yeniden çözebilirsin.</p>
+          <div class="quiz-meta">
+            <span class="tag">Yaklaşık 5 dakika</span>
+            <span class="tag">Kayıt gerekmez</span>
+            <span class="tag">Anında sonuç</span>
+          </div>
+          <button class="btn btn-primary" type="button" data-quiz-start>Testi başlat <span aria-hidden="true">→</span></button>
+          <p class="form-note">Sonuç tahmini seviye önerisidir; resmi seviye belirleme sınavı veya sertifika değildir.</p>
+        </div>
+
+        <div class="quiz-card" data-quiz-game hidden>
+          <div class="quiz-progress">
+            <span data-quiz-progress-label>Soru 1 / 10</span>
+            <span data-quiz-score>Doğru: 0</span>
+          </div>
+          <div class="progress" aria-hidden="true"><span data-quiz-progress-bar style="width: 0%"></span></div>
+          <form data-quiz-form>
+            <h2 class="question" data-quiz-question></h2>
+            <fieldset class="options" data-quiz-options aria-label="Cevap seçenekleri"></fieldset>
+            <div class="feedback" data-quiz-feedback role="status" hidden></div>
+            <div class="quiz-actions">
+              <button class="btn btn-ghost" type="button" data-quiz-restart>Vazgeç</button>
+              <button class="btn btn-primary" type="submit" data-quiz-next disabled>Cevabı kontrol et</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="result-card" data-quiz-result hidden>
+          <div class="score-ring" data-score-ring><strong data-quiz-score-result></strong></div>
+          <h2 data-quiz-result-title></h2>
+          <p class="muted" data-quiz-result-message></p>
+          <div class="hero-actions center-actions">
+            <button class="btn btn-primary" type="button" data-quiz-retry>Yeniden çöz</button>
+            <a class="btn btn-secondary" href="courses.html">Kurslara göz at</a>
+          </div>
+          <div class="review-list" data-quiz-review></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="LinguaLeap ana sayfa">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H15l-7 5v-5H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="currentColor"/><path d="M8 11h16M8 16h10" stroke="#6558E8" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span>Lingua<span class="logo-accent">Leap</span></span>
+          </a>
+          <p>Seviyene uygun dersler, örnek cümleler ve interaktif testlerle İngilizceyi adım adım öğren.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Öğren</h3>
+          <a href="courses.html">Kurslar</a>
+          <a href="quiz.html">Seviye testi</a>
+          <a href="about.html">Hakkımızda</a>
+        </div>
+        <div class="footer-column">
+          <h3>Destek</h3>
+          <a href="contact.html">İletişim</a>
+          <a href="index.html#faq">Sık sorulan sorular</a>
+          <a href="mailto:merhaba@lingualeap.app">E-posta</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> LinguaLeap. Tüm hakları saklıdır.</span>
+        <span>HTML, CSS ve JavaScript ile geliştirildi.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

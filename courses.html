@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A1, A2, B1, B2, speaking ve grammar kurslarını ara, filtrele ve seviyene uygun İngilizce kursunu seç.">
+  <meta name="theme-color" content="#6558e8">
+  <title>Kurslar | LinguaLeap</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/courses.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="LinguaLeap ana sayfa">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H15l-7 5v-5H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="currentColor"/><path d="M8 11h16M8 16h10" stroke="#6558E8" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span>Lingua<span class="logo-accent">Leap</span></span>
+      </a>
+      <nav class="site-nav" id="site-navigation" data-site-nav data-open="false" aria-label="Ana menü">
+        <ul class="nav-links">
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="courses.html" aria-current="page">Kurslar</a></li>
+          <li><a href="quiz.html">Seviye testi</a></li>
+          <li><a href="about.html">Hakkımızda</a></li>
+          <li><a href="contact.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Koyu temaya geç" title="Koyu temaya geç">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="quiz.html">Seviye testi</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation" aria-label="Menüyü aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">KURS KATALOGU</span>
+        <h1>Sana uygun kursu bul</h1>
+        <p>Temelden ileri seviyeye kadar altı kurs, 72 ders ve 216 örnek cümle. Arama ve filtrelerle kendine en uygun kursu seç.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="search-field">
+            <label class="sr-only" for="course-search">Kurslarda ara</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="course-search" type="search" placeholder="Kurs, seviye veya konu ara..." data-course-search>
+          </div>
+          <div class="filter-group" aria-label="Seviye filtreleri">
+            <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">Tümü</button>
+            <button class="filter-button" type="button" data-filter="A1" aria-pressed="false">A1</button>
+            <button class="filter-button" type="button" data-filter="A2" aria-pressed="false">A2</button>
+            <button class="filter-button" type="button" data-filter="B1" aria-pressed="false">B1</button>
+            <button class="filter-button" type="button" data-filter="B2" aria-pressed="false">B2</button>
+            <button class="filter-button" type="button" data-filter="Speaking" aria-pressed="false">Speaking</button>
+            <button class="filter-button" type="button" data-filter="Grammar" aria-pressed="false">Grammar</button>
+          </div>
+        </div>
+        <p class="results-count" data-course-count aria-live="polite">6 kurs listeleniyor</p>
+        <div class="course-grid" data-course-grid>
+
+          <article class="course-card" data-course-card data-level="A1" data-search="ingilizceye giriş kendini tanıt, sayıları kullan ve en temel zaman yapılarıyla günlük cümleler kur. başlangıç temel kelime haznesi present simple kişisel tanıtım">
+            <div class="course-art violet">
+              <span class="level-badge">A1</span>
+              <span class="art-letter" aria-hidden="true">A1</span>
+            </div>
+            <div class="course-body">
+              <div>
+                <span class="tag">Başlangıç</span>
+                <h3>İngilizceye Giriş</h3>
+              </div>
+              <p>Kendini tanıt, sayıları kullan ve en temel zaman yapılarıyla günlük cümleler kur.</p>
+              <div class="meta">
+                <span>12 ders</span>
+                <span>36 örnek</span>
+                <span>6 hafta</span>
+              </div>
+              <div class="tags"><span class="tag">Temel kelime haznesi</span><span class="tag">Present Simple</span><span class="tag">Kişisel tanıtım</span></div>
+              <div class="course-footer">
+                <span class="tag">Ücretsiz</span>
+                <a class="text-link" href="course.html#a1-giris">Kursu incele <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card" data-course-card data-level="A2" data-search="günlük ingilizce alışveriş, yol tarifi ve restoran gibi günlük durumlarda kendine güvenle iletişim kur. günlük yaşam günlük diyaloglar yol tarifi present perfect">
+            <div class="course-art teal">
+              <span class="level-badge">A2</span>
+              <span class="art-letter" aria-hidden="true">A2</span>
+            </div>
+            <div class="course-body">
+              <div>
+                <span class="tag">Günlük yaşam</span>
+                <h3>Günlük İngilizce</h3>
+              </div>
+              <p>Alışveriş, yol tarifi ve restoran gibi günlük durumlarda kendine güvenle iletişim kur.</p>
+              <div class="meta">
+                <span>12 ders</span>
+                <span>36 örnek</span>
+                <span>6 hafta</span>
+              </div>
+              <div class="tags"><span class="tag">Günlük diyaloglar</span><span class="tag">Yol tarifi</span><span class="tag">Present Perfect</span></div>
+              <div class="course-footer">
+                <span class="tag">Ücretsiz</span>
+                <a class="text-link" href="course.html#a2-gunluk">Kursu incele <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card" data-course-card data-level="B1" data-search="akıcı konuşma fikirlerini bağlaçlarla destekle, hikâye anlat ve günlük sohbetleri akıcı sürdür. konuşma fikir belirtme hikâye anlatımı bağlaçlar">
+            <div class="course-art orange">
+              <span class="level-badge">B1</span>
+              <span class="art-letter" aria-hidden="true">B1</span>
+            </div>
+            <div class="course-body">
+              <div>
+                <span class="tag">Konuşma</span>
+                <h3>Akıcı Konuşma</h3>
+              </div>
+              <p>Fikirlerini bağlaçlarla destekle, hikâye anlat ve günlük sohbetleri akıcı sürdür.</p>
+              <div class="meta">
+                <span>12 ders</span>
+                <span>36 örnek</span>
+                <span>8 hafta</span>
+              </div>
+              <div class="tags"><span class="tag">Fikir belirtme</span><span class="tag">Hikâye anlatımı</span><span class="tag">Bağlaçlar</span></div>
+              <div class="course-footer">
+                <span class="tag">Ücretsiz</span>
+                <a class="text-link" href="course.html#b1-akici">Kursu incele <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card" data-course-card data-level="B2" data-search="ileri seviye ingilizce akademik yazma, sunum ve resmi iletişimde karmaşık fikirleri net ifade et. ileri seviye akademik yazma sunum resmi iletişim">
+            <div class="course-art blue">
+              <span class="level-badge">B2</span>
+              <span class="art-letter" aria-hidden="true">B2</span>
+            </div>
+            <div class="course-body">
+              <div>
+                <span class="tag">İleri seviye</span>
+                <h3>İleri Seviye İngilizce</h3>
+              </div>
+              <p>Akademik yazma, sunum ve resmi iletişimde karmaşık fikirleri net ifade et.</p>
+              <div class="meta">
+                <span>12 ders</span>
+                <span>36 örnek</span>
+                <span>10 hafta</span>
+              </div>
+              <div class="tags"><span class="tag">Akademik yazma</span><span class="tag">Sunum</span><span class="tag">Resmi iletişim</span></div>
+              <div class="course-footer">
+                <span class="tag">Ücretsiz</span>
+                <a class="text-link" href="course.html#b2-ileri">Kursu incele <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card" data-course-card data-level="Speaking" data-search="speaking club kalıpları ezberlemek yerine gerçek sohbet senaryolarıyla pratik yap. konuşma kulübü serbest konuşma rol yapma deyimler">
+            <div class="course-art pink">
+              <span class="level-badge">Speaking</span>
+              <span class="art-letter" aria-hidden="true">S</span>
+            </div>
+            <div class="course-body">
+              <div>
+                <span class="tag">Konuşma kulübü</span>
+                <h3>Speaking Club</h3>
+              </div>
+              <p>Kalıpları ezberlemek yerine gerçek sohbet senaryolarıyla pratik yap.</p>
+              <div class="meta">
+                <span>12 ders</span>
+                <span>36 örnek</span>
+                <span>5 hafta</span>
+              </div>
+              <div class="tags"><span class="tag">Serbest konuşma</span><span class="tag">Rol yapma</span><span class="tag">Deyimler</span></div>
+              <div class="course-footer">
+                <span class="tag">Ücretsiz</span>
+                <a class="text-link" href="course.html#speaking-club">Kursu incele <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card" data-course-card data-level="Grammar" data-search="grammar master zamanlar, artikeller ve şart cümlelerini örneklerle pekiştir; hatalarını azalt. dil bilgisi zamanlar artikeller şart cümleleri">
+            <div class="course-art green">
+              <span class="level-badge">Grammar</span>
+              <span class="art-letter" aria-hidden="true">G</span>
+            </div>
+            <div class="course-body">
+              <div>
+                <span class="tag">Dil bilgisi</span>
+                <h3>Grammar Master</h3>
+              </div>
+              <p>Zamanlar, artikeller ve şart cümlelerini örneklerle pekiştir; hatalarını azalt.</p>
+              <div class="meta">
+                <span>12 ders</span>
+                <span>36 örnek</span>
+                <span>7 hafta</span>
+              </div>
+              <div class="tags"><span class="tag">Zamanlar</span><span class="tag">Artikeller</span><span class="tag">Şart cümleleri</span></div>
+              <div class="course-footer">
+                <span class="tag">Ücretsiz</span>
+                <a class="text-link" href="course.html#grammar-master">Kursu incele <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="empty-state" data-course-empty hidden>
+          <h2>Sonuç bulunamadı</h2>
+          <p class="muted">Arama terimini değiştirmeyi veya filtreleri sıfırlamayı deneyebilirsin.</p>
+          <button class="btn btn-primary" type="button" data-reset-filters>Filtreleri sıfırla</button>
+        </div>
+        <noscript>
+          <div class="empty-state">
+            <h2>JavaScript gerekli</h2>
+            <p class="muted">Kurs kataloğunu görüntülemek için tarayıcında JavaScript'i etkinleştirmelisin.</p>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Hangi seviyedesin?</h2>
+            <p>On soruluk kısa testle sana uygun kursu önerelim.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-secondary" href="quiz.html">Seviye testini çöz</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="LinguaLeap ana sayfa">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H15l-7 5v-5H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="currentColor"/><path d="M8 11h16M8 16h10" stroke="#6558E8" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span>Lingua<span class="logo-accent">Leap</span></span>
+          </a>
+          <p>Seviyene uygun dersler, örnek cümleler ve interaktif testlerle İngilizceyi adım adım öğren.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Öğren</h3>
+          <a href="courses.html">Kurslar</a>
+          <a href="quiz.html">Seviye testi</a>
+          <a href="about.html">Hakkımızda</a>
+        </div>
+        <div class="footer-column">
+          <h3>Destek</h3>
+          <a href="contact.html">İletişim</a>
+          <a href="index.html#faq">Sık sorulan sorular</a>
+          <a href="mailto:merhaba@lingualeap.app">E-posta</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> LinguaLeap. Tüm hakları saklıdır.</span>
+        <span>HTML, CSS ve JavaScript ile geliştirildi.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
