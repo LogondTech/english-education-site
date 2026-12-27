@@ -1560,6 +1560,72 @@ details.faq p {
   padding: 32px;
 }
 
+.lesson-list,
+.example-list {
+  display: grid;
+  gap: 10px;
+}
+
+.lesson-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.lesson-row-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 850;
+}
+
+.lesson-row-body h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.lesson-row-body p {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.example-list .example-box {
+  margin-top: 0;
+}
+
+.example-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.example-top strong {
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .lesson-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+
+  .lesson-row .btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-grid {
     gap: 32px;
