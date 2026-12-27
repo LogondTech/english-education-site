@@ -52,6 +52,43 @@ const getExercise = (course, lessonIndex, exampleIndex = 0) => {
   };
 };
 
+const getFillExercise = (course, lessonIndex) => {
+  const lesson = course.curriculum[lessonIndex];
+  const sentence = lesson.examples[2].en;
+  const match = sentence.match(/^(.*\s)([A-Za-zÇĞİÖŞÜçğıöşü0-9']+)([.,!?;:]?)$/);
+  if (!match) throw new Error(`Fill exercise could not be created: ${sentence}`);
+  const [, prefix, correctWord, punctuation] = match;
+  const pool = course.curriculum.flatMap((item) => item.examples);
+  const distractors = [];
+
+  for (let offset = 1; distractors.length < 2 && offset < pool.length; offset += 1) {
+    const candidate = pool[(lessonIndex * lesson.examples.length + 2 + offset) % pool.length].en;
+    const candidateMatch = candidate.match(/([A-Za-zÇĞİÖŞÜçğıöşü0-9']+)[.,!?;:]$/);
+    if (!candidateMatch) continue;
+    const word = candidateMatch[1];
+    if (word !== correctWord && !distractors.includes(word)) distractors.push(word);
+  }
+
+  const correctIndex = (lessonIndex + 2) % 3;
+  const words = [correctWord, ...distractors];
+  const options = [];
+  let distractorIndex = 0;
+  for (let index = 0; index < 3; index += 1) {
+    if (index === correctIndex) {
+      options.push({ en: correctWord });
+    } else {
+      options.push({ en: words[distractorIndex + 1] });
+      distractorIndex += 1;
+    }
+  }
+
+  return {
+    prompt: `Cümleyi tamamla: “${prefix}___${punctuation}”`,
+    options,
+    correctIndex
+  };
+};
+
 const courseCard = (course) => {
   const searchable = [course.title, course.description, course.category, ...course.skills].join(" ").toLocaleLowerCase("tr-TR");
   const skills = course.skills.map((skill) => `<span class="tag">${escapeHTML(skill)}</span>`).join("");
@@ -166,7 +203,7 @@ const courseSection = (course) => {
 
 const lessonSection = (course, lesson, index) => {
   const id = lessonId(course, index);
-  const exercises = [getExercise(course, index, 0), getExercise(course, index, 1)];
+  const exercises = [getExercise(course, index, 0), getExercise(course, index, 1), getFillExercise(course, index)];
   const isLast = index === course.curriculum.length - 1;
   const nextHref = isLast ? `course.html#${course.id}` : `#${lessonId(course, index + 1)}`;
   const previousLink = index > 0 ? `              <a class="btn btn-secondary btn-sm" href="#${encodeURIComponent(lessonId(course, index - 1))}">Önceki ders</a>\n` : "";
@@ -210,7 +247,7 @@ const lessonSection = (course, lesson, index) => {
             <span class="eyebrow">${escapeHTML(course.title)} · DERS ${index + 1}</span>
             <h1>${escapeHTML(lesson.title)}</h1>
             <p>${escapeHTML(lesson.summary)}</p>
-            <div class="meta"><span>${escapeHTML(lesson.duration)}</span><span>${lesson.examples.length} örnek cümle</span><span>2 alıştırma</span></div>
+            <div class="meta"><span>${escapeHTML(lesson.duration)}</span><span>${lesson.examples.length} örnek cümle</span><span>3 alıştırma</span></div>
             <div class="hero-actions">
 ${previousLink}              <a class="btn btn-secondary btn-sm" href="course.html#${escapeHTML(course.id)}">Kurs sayfası</a>
               <a class="btn btn-secondary btn-sm" href="#${escapeHTML(id)}-exercise-1">Alıştırmaya git</a>
@@ -225,7 +262,7 @@ ${previousLink}              <a class="btn btn-secondary btn-sm" href="course.ht
               <h2>Ders notu</h2>
               <p>${escapeHTML(lesson.summary)}</p>
               <p class="muted"><strong>İpucu:</strong> ${escapeHTML(course.tip)}</p>
-              <p class="muted">Örnek cümleleri oku ve dinle, Türkçe anlamlarını karşılaştır; ardından iki alıştırmayı çöz.</p>
+              <p class="muted">Örnek cümleleri oku ve dinle, Türkçe anlamlarını karşılaştır; ardından üç alıştırmayı çöz.</p>
             </article>
             <article class="content-card">
               <h2>Örnek cümleler</h2>
@@ -239,7 +276,7 @@ ${exerciseContent}
             <ul class="info-list">
               <li><span>Kurs</span><strong>${escapeHTML(course.title)}</strong></li>
               <li><span>Örnek</span><strong>${lesson.examples.length} cümle</strong></li>
-              <li><span>Alıştırma</span><strong>2 soru</strong></li>
+              <li><span>Alıştırma</span><strong>3 soru</strong></li>
             </ul>
             <div data-lesson-progress data-course-id="${escapeHTML(course.id)}" data-progress-total="${course.curriculum.length}">
               <div class="progress"><span data-lesson-progress-bar style="width: 0%"></span></div>
