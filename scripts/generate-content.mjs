@@ -112,7 +112,7 @@ const courseCard = (course) => {
               <div class="tags">${skills}</div>
               <div class="course-footer">
                 <span class="tag">Ücretsiz</span>
-                <a class="text-link" href="lesson.html#${encodeURIComponent(lessonId(course, 0))}">Derse başla <span aria-hidden="true">→</span></a>
+                <a class="text-link" href="lessons/${encodeURIComponent(lessonId(course, 0))}.html">Derse başla <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </article>`;
@@ -126,7 +126,7 @@ const lessonRow = (course, lesson, index) => `
               <p>${escapeHTML(lesson.summary)}</p>
               <div class="meta"><span>${escapeHTML(lesson.duration)}</span><span>${lesson.examples.length} örnek</span></div>
             </div>
-            <a class="btn btn-secondary btn-sm" href="lesson.html#${encodeURIComponent(lessonId(course, index))}">Derse başla <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary btn-sm" href="lessons/${encodeURIComponent(lessonId(course, index))}.html">Derse başla <span aria-hidden="true">→</span></a>
           </article>`;
 
 const courseSection = (course) => {
@@ -147,7 +147,7 @@ const courseSection = (course) => {
             <p>${escapeHTML(course.description)}</p>
             <div class="tags">${skills}</div>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="lesson.html#${encodeURIComponent(lessonId(course, 0))}">İlk derse başla <span aria-hidden="true">→</span></a>
+              <a class="btn btn-primary" href="lessons/${encodeURIComponent(lessonId(course, 0))}.html">İlk derse başla <span aria-hidden="true">→</span></a>
               <a class="btn btn-secondary" href="#${escapeHTML(course.id)}-curriculum">Ders listesi</a>
             </div>
           </header>
@@ -182,7 +182,7 @@ const courseSection = (course) => {
               <p class="muted" data-course-progress-text aria-live="polite">0 / ${course.curriculum.length} ders tamamlandı</p>
             </div>
             <div class="stack">
-              <a class="btn btn-primary btn-block" href="lesson.html#${encodeURIComponent(lessonId(course, 0))}">İlk derse başla</a>
+              <a class="btn btn-primary btn-block" href="lessons/${encodeURIComponent(lessonId(course, 0))}.html">İlk derse başla</a>
               <a class="btn btn-secondary btn-block" href="courses.html">Tüm kurslar</a>
               <button class="btn btn-secondary btn-block" type="button" data-reset-course-progress="${escapeHTML(course.id)}">İlerlemeyi sıfırla</button>
             </div>
@@ -201,12 +201,16 @@ const courseSection = (course) => {
     </div>`;
 };
 
-const lessonSection = (course, lesson, index) => {
+const lessonSection = (course, lesson, index, standalone = false) => {
   const id = lessonId(course, index);
   const exercises = [getExercise(course, index, 0), getExercise(course, index, 1), getFillExercise(course, index)];
   const isLast = index === course.curriculum.length - 1;
-  const nextHref = isLast ? `course.html#${course.id}` : `#${lessonId(course, index + 1)}`;
-  const previousLink = index > 0 ? `              <a class="btn btn-secondary btn-sm" href="#${encodeURIComponent(lessonId(course, index - 1))}">Önceki ders</a>\n` : "";
+  const nextHref = isLast
+    ? (standalone ? `../course.html#${course.id}` : `course.html#${course.id}`)
+    : (standalone ? `${lessonId(course, index + 1)}.html` : `#${lessonId(course, index + 1)}`);
+  const previousLink = index > 0
+    ? `              <a class="btn btn-secondary btn-sm" href="${standalone ? `${lessonId(course, index - 1)}.html` : `#${lessonId(course, index - 1)}`}">Önceki ders</a>\n`
+    : "";
   const examples = lesson.examples.map((item, exampleIndex) => `
               <div class="example-box">
                 <div class="example-top">
@@ -319,11 +323,42 @@ courseHtml = courseHtml.replace(/<title>.*?<\/title>/, "<title>Kurslar | LinguaL
 courseHtml = courseHtml.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="72 gerçek ders, 216 örnek cümle ve her derste alıştırma.">');
 fs.writeFileSync(coursePath, courseHtml);
 
-const lessonMain = `<main>\n    <div data-lesson-page>\n${courses.map((course) => course.curriculum.map((lesson, index) => lessonSection(course, lesson, index)).join("")).join("")}\n    </div>\n  </main>`;
-let lessonHtml = courseHtml.replace(mainPattern, lessonMain);
-lessonHtml = lessonHtml.replace("assets/js/course.js", "assets/js/lesson.js");
+const prefixUrls = (html) => html
+  .replaceAll('href="assets/', 'href="../assets/')
+  .replaceAll('src="assets/', 'src="../assets/')
+  .replaceAll('href="index.html', 'href="../index.html')
+  .replaceAll('href="courses.html', 'href="../courses.html')
+  .replaceAll('href="course.html', 'href="../course.html')
+  .replaceAll('href="quiz.html', 'href="../quiz.html')
+  .replaceAll('href="about.html', 'href="../about.html')
+  .replaceAll('href="contact.html', 'href="../contact.html')
+  .replaceAll('href="404.html', 'href="../404.html')
+  .replaceAll('href="lesson.html', 'href="../lesson.html');
+
+const lessonsDirectory = path.join(root, "lessons");
+fs.mkdirSync(lessonsDirectory, { recursive: true });
+for (const course of courses) {
+  for (let index = 0; index < course.curriculum.length; index += 1) {
+    const lesson = course.curriculum[index];
+    const id = lessonId(course, index);
+    let page = courseHtml.replace(mainPattern, `<main>\n    <div data-lesson-page>\n${lessonSection(course, lesson, index, true)}\n    </div>\n  </main>`);
+    page = page.replace("assets/js/course.js", "assets/js/lesson.js");
+    page = prefixUrls(page);
+    page = page.replace(/<title>.*?<\/title>/, `<title>${escapeHTML(lesson.title)} | ${escapeHTML(course.title)} | LinguaLeap</title>`);
+    page = page.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeHTML(lesson.summary)}">`);
+    fs.writeFileSync(path.join(lessonsDirectory, `${id}.html`), page);
+  }
+}
+
+const lessonLinks = courses.flatMap((course) => course.curriculum.map((lesson, index) => {
+  const id = lessonId(course, index);
+  return `<a class="tag" data-lesson-link="${escapeHTML(id)}" href="lessons/${encodeURIComponent(id)}.html">${escapeHTML(course.title)} · Ders ${index + 1}</a>`;
+})).join("");
+const lessonIndexMain = `<main>\n    <div class="container section">\n      <span class="eyebrow">DERSLER</span>\n      <h1>Dersler</h1>\n      <p class="lead">72 gerçek ders, 216 örnek cümle ve 216 alıştırma. Bir ders seç veya eski bağlantını kullan.</p>\n      <div class="tags">${lessonLinks}</div>\n    </div>\n  </main>`;
+let lessonHtml = courseHtml.replace(mainPattern, lessonIndexMain);
+lessonHtml = lessonHtml.replace("assets/js/course.js", "assets/js/lesson-index.js");
 lessonHtml = lessonHtml.replace(/<title>.*?<\/title>/, "<title>Dersler | LinguaLeap</title>");
-lessonHtml = lessonHtml.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Gerçek ders ekranları, örnek dinleme, alıştırmalar ve ilerleme takibi.">');
+lessonHtml = lessonHtml.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="72 gerçek dersin kompakt indeksi ve doğrudan ders bağlantıları.">');
 fs.writeFileSync(path.join(root, "lesson.html"), lessonHtml);
 
 console.log(`Statik içerik üretildi: ${courses.length} kurs, ${courses.reduce((total, course) => total + course.curriculum.length, 0)} ders, ${courses.reduce((total, course) => total + exampleCount(course), 0)} örnek, ${courses.reduce((total, course) => total + course.curriculum.length, 0)} ders ekranı.`);

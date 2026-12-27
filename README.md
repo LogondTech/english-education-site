@@ -4,10 +4,11 @@ LinguaLeap, Türkçe arayüzlü ve İngilizce öğrenme içerikli statik bir eğ
 
 ## Özellikler
 
-- Responsive ana sayfa, kurs kataloğu, kurs sayfaları, gerçek ders ekranları, seviye testi, hakkında, iletişim ve 404 sayfaları
+- Responsive ana sayfa, kurs kataloğu, kurs sayfaları, ayrı statik ders sayfaları, seviye testi, hakkında, iletişim ve 404 sayfaları
 - A1, A2, B1, B2, Speaking ve Grammar kategorilerinde 6 kurs
-- 72 ders ve 216 İngilizce–Türkçe örnek cümle
-- Her derste ders notu, kurs ipucu, 3 örnek cümle, dinleme butonu ve üç çoktan seçmeli alıştırma
+- 72 ders için 72 ayrı HTML sayfa ve `lesson.html` içinde kompakt ders indeksi
+- 216 İngilizce–Türkçe örnek cümle
+- Her derste ders notu, kurs ipucu, 3 örnek cümle, dinleme butonu ve 3 çoktan seçmeli/boşluk doldurma alıştırma
 - “Derse başla”, “Dersi tamamla ve devam et”, önceki ders ve kursa dönüş navigasyonu
 - localStorage ile kurs bazlı ilerleme takibi ve ilerlemeyi sıfırlama
 - Tarayıcı speechSynthesis desteği varsa örnek cümleleri dinleme; desteklenmiyorsa butonların gizlenmesi
@@ -29,7 +30,7 @@ Ardından `http://localhost:8000` adresini tarayıcıda aç.
 
 ## İçerik generator’ı
 
-Kurs ve quiz verisi `assets/js/data.js` dosyasındadır. Kurs kartlarını `courses.html`, kurs sayfalarını `course.html` ve ders ekranlarını `lesson.html` içinde üretmek için:
+Kurs ve quiz verisi `assets/js/data.js` dosyasındadır. Kurs kartlarını `courses.html`, kurs sayfalarını `course.html`, ayrı ders sayfalarını `lessons/` klasörüne ve kompakt ders indeksini `lesson.html` içine üretmek için:
 
 ```bash
 node scripts/generate-content.mjs
@@ -48,6 +49,9 @@ quiz.html
 about.html
 contact.html
 404.html
+lessons/
+  a1-giris-ders-1.html
+  ...
 assets/
   css/styles.css
   js/data.js
@@ -55,6 +59,7 @@ assets/
   js/courses.js
   js/course.js
   js/lesson.js
+  js/lesson-index.js
   js/quiz.js
   images/favicon.svg
 scripts/
